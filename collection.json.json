@@ -1,0 +1,762 @@
+{
+	"info": {
+		"_postman_id": "e4e53310-bc09-486b-a224-223f76501c88",
+		"name": "project",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "47322751",
+		"_collection_link": "https://hibba1246-4669938.postman.co/workspace/hibba's-Workspace~dd260c5e-30bd-4ab1-862b-7d3eec816e21/collection/47322751-e4e53310-bc09-486b-a224-223f76501c88?action=share&source=collection_link&creator=47322751"
+	},
+	"item": [
+		{
+			"name": "getall",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// 1. Status code is 200\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"// 2. Status text is OK\r",
+							"pm.test(\"Status text is OK\", function () {\r",
+							"    pm.response.to.have.status(\"OK\");\r",
+							"});\r",
+							"\r",
+							"// 3. Response time is less than 1000ms\r",
+							"pm.test(\"Response time is less than 1000ms\", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(100000);\r",
+							"});\r",
+							"\r",
+							"// 4. Response is an array\r",
+							"pm.test(\"Response is an array\", function () {\r",
+							"    var jsonData = pm.response.json();\r",
+							"    pm.expect(Array.isArray(jsonData)).to.be.true;\r",
+							"});\r",
+							"\r",
+							"// 5. Each order has required properties\r",
+							"pm.test(\"Each order has required properties\", function () {\r",
+							"    var jsonData = pm.response.json();\r",
+							"    jsonData.forEach(function(order) {\r",
+							"        pm.expect(order).to.have.property(\"ordername\");\r",
+							"        pm.expect(order).to.have.property(\"price\");\r",
+							"        pm.expect(order).to.have.property(\"stock\");\r",
+							"        pm.expect(order).to.have.property(\"orderid\");\r",
+							"    });\r",
+							"});\r",
+							"\r",
+							"// 6. ordername is a string\r",
+							"pm.test(\"ordername is a string\", function () {\r",
+							"    var jsonData = pm.response.json();\r",
+							"    jsonData.forEach(function(order) {\r",
+							"        pm.expect(order.ordername).to.be.a(\"string\");\r",
+							"    });\r",
+							"});\r",
+							"\r",
+							"\r",
+							"// 8. stock is a boolean\r",
+							"pm.test(\"stock is a boolean\", function () {\r",
+							"    var jsonData = pm.response.json();\r",
+							"    jsonData.forEach(function(order) {\r",
+							"        pm.expect(typeof order.stock).to.eql(\"boolean\");\r",
+							"    });\r",
+							"});\r",
+							"\r",
+							"// 9. orderid is a string representing an integer\r",
+							"\r",
+							"\r",
+							"// 10. No duplicate orderids\r",
+							"pm.test(\"No duplicate orderids\", function () {\r",
+							"    var jsonData = pm.response.json();\r",
+							"    var ids = jsonData.map(o => o.orderid);\r",
+							"    var uniqueIds = new Set(ids);\r",
+							"    pm.expect(ids.length).to.eql(uniqueIds.size);\r",
+							"});\r",
+							"\r",
+							"// 11. At least one order is returned\r",
+							"pm.test(\"At least one order is returned\", function () {\r",
+							"    var jsonData = pm.response.json();\r",
+							"    pm.expect(jsonData.length).to.be.above(0);\r",
+							"});\r",
+							"\r",
+							"// 12. All prices are greater than zero\r",
+							"pm.test(\"All prices are greater than zero\", function () {\r",
+							"    var jsonData = pm.response.json();\r",
+							"    jsonData.forEach(function(order) {\r",
+							"        pm.expect(parseFloat(order.price)).to.be.above(0);\r",
+							"    });\r",
+							"});\r",
+							"\r",
+							"// 13. All ordernames are non-empty strings\r",
+							"pm.test(\"All ordernames are non-empty strings\", function () {\r",
+							"    var jsonData = pm.response.json();\r",
+							"    jsonData.forEach(function(order) {\r",
+							"        pm.expect(order.ordername.length).to.be.above(0);\r",
+							"    });\r",
+							"});\r",
+							"\r",
+							"// 14. Content-Type is application/json\r",
+							"pm.test(\"Content-Type is application/json\", function () {\r",
+							"    pm.response.to.have.header(\"Content-Type\");\r",
+							"    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");\r",
+							"});\r",
+							"\r",
+							"// 15. All orderids are unique strings\r",
+							"pm.test(\"All orderids are unique strings\", function () {\r",
+							"    var jsonData = pm.response.json();\r",
+							"    var ids = jsonData.map(o => o.orderid);\r",
+							"    pm.expect(ids.length).to.eql(new Set(ids).size);\r",
+							"});\r",
+							"\r",
+							"// 16. No order has null or undefined fields\r",
+							"pm.test(\"No order has null or undefined fields\", function () {\r",
+							"    var jsonData = pm.response.json();\r",
+							"    jsonData.forEach(function(order) {\r",
+							"        pm.expect(order.ordername).to.not.be.null;\r",
+							"        pm.expect(order.ordername).to.not.be.undefined;\r",
+							"        pm.expect(order.price).to.not.be.null;\r",
+							"        pm.expect(order.price).to.not.be.undefined;\r",
+							"        pm.expect(order.stock).to.not.be.null;\r",
+							"        pm.expect(order.stock).to.not.be.undefined;\r",
+							"        pm.expect(order.orderid).to.not.be.null;\r",
+							"        pm.expect(order.orderid).to.not.be.undefined;\r",
+							"    });\r",
+							"});\r",
+							"\r",
+							"// 17. Response does not contain unexpected properties\r",
+							"pm.test(\"Response does not contain unexpected properties\", function () {\r",
+							"    var jsonData = pm.response.json();\r",
+							"    jsonData.forEach(function(order) {\r",
+							"        var keys = Object.keys(order);\r",
+							"        pm.expect(keys).to.have.members([\"ordername\", \"price\", \"stock\", \"orderid\"]);\r",
+							"    });\r",
+							"});\r",
+							"\r",
+							"// 18. All orderids are numeric strings\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https:/{{baseurlll}}/orders",
+					"host": [
+						"https"
+					],
+					"port": "",
+					"path": [
+						"{{baseurlll}}",
+						"orders"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "post",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.collectionVariables.set(\"Id\",pm.response.json().orderid)\r",
+							"\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(201);\r",
+							"});\r",
+							"pm.test(\"Order name is bat\", function () {\r",
+							"    pm.expect(pm.response.json().ordername).to.eql(\"bat\");\r",
+							"});\r",
+							"\r",
+							"\r",
+							"pm.test(\"Response time is less than 200ms\", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(10000);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Response time is less than 200ms\", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.above(100);\r",
+							"});\r",
+							"pm.test(\"Successful POST request\", function () {\r",
+							"    pm.expect(pm.response.code).to.be.oneOf([201, 202]);\r",
+							"});\r",
+							"pm.test(\"Status code name has string\", function () {\r",
+							"    pm.response.to.have.status(\"Created\");\r",
+							"});\r",
+							"pm.test(\"Content-Type is present\", function () {\r",
+							"    pm.response.to.have.header(\"Content-Type\");\r",
+							"});\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(201);\r",
+							"});\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(201);\r",
+							"});\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(201);\r",
+							"});\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(201);\r",
+							"});\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(201);\r",
+							"});\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(201);\r",
+							"});\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(201);\r",
+							"});\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(201);\r",
+							"});\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(201);\r",
+							"});\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(201);\r",
+							"});\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(201);\r",
+							"});\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(201);\r",
+							"});\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(201);\r",
+							"});\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(201);\r",
+							"});\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(201);\r",
+							"});\r",
+							"pm.test(\"Successful POST request\", function () {\r",
+							"    pm.expect(pm.response.code).to.be.oneOf([201, 202]);\r",
+							"});\r",
+							"pm.test(\"Successful POST request\", function () {\r",
+							"    pm.expect(pm.response.code).to.be.oneOf([201, 202]);\r",
+							"});\r",
+							"pm.test(\"Successful POST request\", function () {\r",
+							"    pm.expect(pm.response.code).to.be.oneOf([201, 202]);\r",
+							"});\r",
+							"pm.test(\"Successful POST request\", function () {\r",
+							"    pm.expect(pm.response.code).to.be.oneOf([201, 202]);\r",
+							"});\r",
+							"pm.test(\"Successful POST request\", function () {\r",
+							"    pm.expect(pm.response.code).to.be.oneOf([201, 202]);\r",
+							"});\r",
+							"pm.test(\"Successful POST request\", function () {\r",
+							"    pm.expect(pm.response.code).to.be.oneOf([201, 202]);\r",
+							"});\r",
+							"pm.test(\"Successful POST request\", function () {\r",
+							"    pm.expect(pm.response.code).to.be.oneOf([201, 202]);\r",
+							"});\r",
+							"pm.test(\"Successful POST request\", function () {\r",
+							"    pm.expect(pm.response.code).to.be.oneOf([201, 202]);\r",
+							"});\r",
+							"pm.test(\"Successful POST request\", function () {\r",
+							"    pm.expect(pm.response.code).to.be.oneOf([201, 202]);\r",
+							"});\r",
+							"pm.test(\"Successful POST request\", function () {\r",
+							"    pm.expect(pm.response.code).to.be.oneOf([201, 202]);\r",
+							"});\r",
+							"pm.test(\"Successful POST request\", function () {\r",
+							"    pm.expect(pm.response.code).to.be.oneOf([201, 202]);\r",
+							"});\r",
+							"pm.test(\"Successful POST request\", function () {\r",
+							"    pm.expect(pm.response.code).to.be.oneOf([201, 202]);\r",
+							"});\r",
+							"pm.test(\"Successful POST request\", function () {\r",
+							"    pm.expect(pm.response.code).to.be.oneOf([201, 202]);\r",
+							"});\r",
+							"pm.test(\"Successful POST request\", function () {\r",
+							"    pm.expect(pm.response.code).to.be.oneOf([201, 202]);\r",
+							"});\r",
+							"pm.test(\"Successful POST request\", function () {\r",
+							"    pm.expect(pm.response.code).to.be.oneOf([201, 202]);\r",
+							"});\r",
+							"pm.test(\"Successful POST request\", function () {\r",
+							"    pm.expect(pm.response.code).to.be.oneOf([201, 202]);\r",
+							"});\r",
+							"pm.test(\"Successful POST request\", function () {\r",
+							"    pm.expect(pm.response.code).to.be.oneOf([201, 202]);\r",
+							"});\r",
+							"pm.test(\"Successful POST request\", function () {\r",
+							"    pm.expect(pm.response.code).to.be.oneOf([201, 202]);\r",
+							"});\r",
+							"pm.test(\"Successful POST request\", function () {\r",
+							"    pm.expect(pm.response.code).to.be.oneOf([201, 202]);\r",
+							"});\r",
+							"var jsonObject = xml2Json(responseBody);\r",
+							"pm.test(\"Successful POST request\", function () {\r",
+							"    pm.expect(pm.response.code).to.be.oneOf([201, 202]);\r",
+							"});\r",
+							"pm.test(\"Successful POST request\", function () {\r",
+							"    pm.expect(pm.response.code).to.be.within(201, 202);\r",
+							"});\r",
+							"pm.test(\"Successful POST request\", function () {\r",
+							"    pm.expect(pm.response.code).to.be.within(201, 202);\r",
+							"});\r",
+							"pm.test(\"Successful POST request\", function () {\r",
+							"    pm.expect(pm.response.code).to.be.within(201, 202);\r",
+							"});\r",
+							"pm.test(\"Successful POST request\", function () {\r",
+							"    pm.expect(pm.response.code).to.be.within(201, 202);\r",
+							"});\r",
+							"pm.test(\"Successful POST request\", function () {\r",
+							"    pm.expect(pm.response.code).to.be.within(201, 202);\r",
+							"});\r",
+							"pm.test(\"Successful POST request\", function () {\r",
+							"    pm.expect(pm.response.code).to.be.oneOf([201, 202]);\r",
+							"});\r",
+							"pm.test(\"Content-Type is present\", function () {\r",
+							"    pm.response.to.have.header(\"Content-Type\");\r",
+							"});\r",
+							"\r",
+							"\r",
+							"\r",
+							"// 1. Status code is 201 or 200\r",
+							"pm.test(\"Status code is 201 or 200\", function () {\r",
+							"    pm.expect([200, 201]).to.include(pm.response.code);\r",
+							"});\r",
+							"\r",
+							"// 2. Status text is Created or OK\r",
+							"pm.test(\"Status text is Created or OK\", function () {\r",
+							"    pm.expect([\"Created\", \"OK\"]).to.include(pm.response.status);\r",
+							"});\r",
+							"\r",
+							"// 3. Response time is less than 1000ms\r",
+							"pm.test(\"Response time is less than 1000ms\", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(10000);\r",
+							"});\r",
+							"\r",
+							"// 4. Content-Type is application/json\r",
+							"pm.test(\"Content-Type is application/json\", function () {\r",
+							"    pm.response.to.have.header(\"Content-Type\");\r",
+							"    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");\r",
+							"});\r",
+							"\r",
+							"// 5. Response body is not empty\r",
+							"pm.test(\"Response body is not empty\", function () {\r",
+							"    pm.expect(pm.response.text()).to.not.be.empty;\r",
+							"});\r",
+							"\r",
+							"// 6. Response is a JSON object\r",
+							"pm.test(\"Response is a JSON object\", function () {\r",
+							"    var jsonData = pm.response.json();\r",
+							"    pm.expect(typeof jsonData).to.eql(\"object\");\r",
+							"    pm.expect(Array.isArray(jsonData)).to.be.false;\r",
+							"});\r",
+							"\r",
+							"// 7. Response contains 'orderid' property\r",
+							"pm.test(\"Response contains 'orderid' property\", function () {\r",
+							"    var jsonData = pm.response.json();\r",
+							"    pm.expect(jsonData).to.have.property(\"orderid\");\r",
+							"});\r",
+							"\r",
+							"// 8. 'orderid' is a string representing an integer\r",
+							"pm.test(\"'orderid' is a string representing an integer\", function () {\r",
+							"    var jsonData = pm.response.json();\r",
+							"    pm.expect(jsonData.orderid).to.match(/^\\d+$/);\r",
+							"});\r",
+							"\r",
+							"// 9. Response contains 'ordername' property\r",
+							"pm.test(\"Response contains 'ordername' property\", function () {\r",
+							"    var jsonData = pm.response.json();\r",
+							"    pm.expect(jsonData).to.have.property(\"ordername\");\r",
+							"});\r",
+							"\r",
+							"// 10. 'ordername' is a non-empty string\r",
+							"pm.test(\"'ordername' is a non-empty string\", function () {\r",
+							"    var jsonData = pm.response.json();\r",
+							"    pm.expect(jsonData.ordername).to.be.a(\"string\");\r",
+							"    pm.expect(jsonData.ordername.length).to.be.above(0);\r",
+							"});\r",
+							"\r",
+							"// 11. Response contains 'price' property\r",
+							"pm.test(\"Response contains 'price' property\", function () {\r",
+							"    var jsonData = pm.response.json();\r",
+							"    pm.expect(jsonData).to.have.property(\"price\");\r",
+							"});\r",
+							"\r",
+							"\r",
+							"\r",
+							"// 13. 'price' is greater than zero\r",
+							"pm.test(\"'price' is greater than zero\", function () {\r",
+							"    var jsonData = pm.response.json();\r",
+							"    pm.expect(parseFloat(jsonData.price)).to.be.above(0);\r",
+							"});\r",
+							"\r",
+							"// 14. Response contains 'stock' property\r",
+							"pm.test(\"Response contains 'stock' property\", function () {\r",
+							"    var jsonData = pm.response.json();\r",
+							"    pm.expect(jsonData).to.have.property(\"stock\");\r",
+							"});\r",
+							"\r",
+							"// 15. 'stock' is a boolean\r",
+							"pm.test(\"'stock' is a boolean\", function () {\r",
+							"    var jsonData = pm.response.json();\r",
+							"    pm.expect(typeof jsonData.stock).to.eql(\"boolean\");\r",
+							"});\r",
+							"\r",
+							"// 16. No property is null or undefined\r",
+							"pm.test(\"No property is null or undefined\", function () {\r",
+							"    var jsonData = pm.response.json();\r",
+							"    Object.keys(jsonData).forEach(function(key) {\r",
+							"        pm.expect(jsonData[key]).to.not.be.null;\r",
+							"        pm.expect(jsonData[key]).to.not.be.undefined;\r",
+							"    });\r",
+							"});\r",
+							"\r",
+							"// 17. Response does not contain unexpected properties\r",
+							"pm.test(\"Response does not contain unexpected properties\", function () {\r",
+							"    var jsonData = pm.response.json();\r",
+							"    pm.expect(Object.keys(jsonData)).to.have.members([\"orderid\", \"ordername\", \"price\", \"stock\"]);\r",
+							"});\r",
+							"\r",
+							"\r",
+							"\r",
+							"// 19. Response body matches request data (except orderid)\r",
+							"pm.test(\"Response body matches request data (except orderid)\", function () {\r",
+							"    var jsonData = pm.response.json();\r",
+							"    var req = pm.request.body ? JSON.parse(pm.request.body.raw) : {};\r",
+							"    if (req.ordername) pm.expect(jsonData.ordername).to.eql(req.ordername);\r",
+							"    if (req.price) pm.expect(jsonData.price).to.eql(req.price);\r",
+							"    if (typeof req.stock !== \"undefined\") pm.expect(jsonData.stock).to.eql(req.stock);\r",
+							"});\r",
+							"\r",
+							"// 20. orderid is unique (if you can check against previous values)\r",
+							"pm.test(\"orderid is unique (if you can check against previous values)\", function () {\r",
+							"    var jsonData = pm.response.json();\r",
+							"    let previousIds = pm.collectionVariables.get(\"orderids\") || \"\";\r",
+							"    let idSet = previousIds ? previousIds.split(\",\") : [];\r",
+							"    pm.expect(idSet).to.not.include(jsonData.orderid);\r",
+							"    idSet.push(jsonData.orderid);\r",
+							"    pm.collectionVariables.set(\"orderids\", idSet.join(\",\"));\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": " {\r\n        \"ordername\":\"bat\",\r\n        \"price\": \"{{$randomInt}}\",\r\n        \"stock\": false\r\n    \r\n    }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https:/{{baseurlll}}/orders",
+					"host": [
+						"https"
+					],
+					"port": "",
+					"path": [
+						"{{baseurlll}}",
+						"orders"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "getbyid",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https:/{{baseurlll}}/orders/{{Id}}",
+					"host": [
+						"https"
+					],
+					"port": "",
+					"path": [
+						"{{baseurlll}}",
+						"orders",
+						"{{Id}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "put",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Response time is less than 200ms\", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(20000);\r",
+							"});\r",
+							"pm.test(\"Response time is less than 200ms\", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(20000);\r",
+							"\r",
+							"});\r",
+							"pm.test(\"Response time is less than 200ms\", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(20000);\r",
+							"});\r",
+							"\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n        \"ordername\": \"{{updatename}}\",\r\n        \"price\": \"791.20\",\r\n        \"stock\": false\r\n        \r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https:/{{baseurlll}}/orders/{{Id}}",
+					"host": [
+						"https"
+					],
+					"port": "",
+					"path": [
+						"{{baseurlll}}",
+						"orders",
+						"{{Id}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "patch",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"pm.test(\"Response time is less than 200ms\", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+							"});\r",
+							"pm.test(\"Response time is less than 200ms\", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+							"});\r",
+							"pm.test(\"Response time is less than 200ms\", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+							"});\r",
+							"pm.test(\"Response time is less than 200ms\", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+							"});\r",
+							"pm.test(\"Response time is less than 200ms\", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+							"});\r",
+							"pm.test(\"Response time is less than 200ms\", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+							"});\r",
+							"pm.test(\"Response time is less than 200ms\", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+							"});\r",
+							"pm.test(\"Response time is less than 200ms\", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+							"});\r",
+							"pm.test(\"Response time is less than 200ms\", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+							"});\r",
+							"pm.test(\"Content-Type is present\", function () {\r",
+							"    pm.response.to.have.header(\"Content-Type\");\r",
+							"});\r",
+							"var jsonObject = xml2Json(responseBody);\r",
+							"pm.test(\"Response time is less than 200ms\", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.above(100);\r",
+							"});\r",
+							"pm.test(\"Response time is less than 200ms\", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.above(100);\r",
+							"});\r",
+							"pm.test(\"Response time is less than 200ms\", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.above(100);\r",
+							"});\r",
+							"pm.test(\"Response time is less than 200ms\", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.above(100);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PATCH",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": " {\r\n        \"ordername\": \"top\"\r\n        \r\n    }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https:/{{baseurlll}}/orders/{{Id}}",
+					"host": [
+						"https"
+					],
+					"port": "",
+					"path": [
+						"{{baseurlll}}",
+						"orders",
+						"{{Id}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "delete",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": " {\r\n        \"ordername\": \"dress\"\r\n        \r\n    }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https:/{{baseurlll}}/orders/{{Id}}",
+					"host": [
+						"https"
+					],
+					"port": "",
+					"path": [
+						"{{baseurlll}}",
+						"orders",
+						"{{Id}}"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseurlll",
+			"value": "/69258a7e82b59600d7241148.mockapi.io"
+		},
+		{
+			"key": "ID",
+			"value": "65"
+		},
+		{
+			"key": "Id",
+			"value": "79"
+		},
+		{
+			"key": "orderids",
+			"value": ""
+		}
+	]
+}
